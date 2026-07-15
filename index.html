@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masha y el Oso - Sitio Oficial de Fans</title>
+    <style>
+        :root {
+            --primary-color: #E91E63; /* El rosa vibrante del vestido de Masha */
+            --primary-light: #FCE4EC;
+            --secondary-color: #4CAF50; /* El verde del bosque */
+            --accent-color: #FF9800; /* El naranja alegre */
+            --brown-bear: #795548; /* El color de Oso */
+            --text-dark: #37474F;
+            --bg-light: #F1F8E9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Banner Principal / Hero */
+        header {
+            background: linear-gradient(135deg, #FF80AB, var(--primary-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--secondary-color);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Tarjeta de Introducción */
+        .intro-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .intro-card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* Grid de Personajes */
+        .section-title {
+            text-align: center;
+            color: var(--brown-bear);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        /* Avatar simulado con CSS creativo para darle vida al diseño */
+        .character-avatar {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .bg-masha { background: linear-gradient(45deg, #EC407A, #F48FB1); }
+        .bg-oso { background: linear-gradient(45deg, #8D6E63, #A1887F); }
+        .bg-amigos { background: linear-gradient(45deg, #26A69A, #4DB6AC); }
+
+        .character-info {
+            padding: 20px;
+        }
+
+        .character-info h3 {
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+            font-size: 1.4rem;
+        }
+
+        /* Listas de Detalles */
+        .detail-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .detail-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #ECEFF1;
+            font-size: 0.95rem;
+        }
+
+        .detail-list li strong {
+            color: var(--primary-color);
+        }
+
+        /* Bloque de Datos Curiosos */
+        .fun-facts {
+            background-color: var(--primary-light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .fun-facts h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .fact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+        }
+
+        /* Preguntas Frecuentes Interactivas (Acordeón) */
+        .faq-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        details {
+            background-color: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        details:hover {
+            background-color: #E8F5E9;
+        }
+
+        details summary {
+            font-weight: bold;
+            color: var(--brown-bear);
+            outline: none;
+        }
+
+        details p {
+            margin: 10px 0 0 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brown-bear);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Responsividad */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Masha y el Oso</h1>
+        <p>¡Explora las divertidas aventuras en el bosque más famoso de la televisión!</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Sección de Introducción -->
+        <section class="intro-card">
+            <h2>¡Bienvenidos al rincón del Bosque!</h2>
+            <p><strong>Masha y el Oso</strong> es una serie de animación infantil en 3D que ha cautivado a millones de niños y familias en todo el mundo. Basada libremente en un tierno cuento popular ruso, narra la historia de una pequeña e hiperactiva niña llamada Masha y su gran amigo Oso, un antiguo artista de circo que intenta mantener una vida tranquila pero siempre termina envuelto en las divertidas travesuras de la pequeña.</p>
+        </section>
+
+        <!-- Sección de Personajes -->
+        <h2 class="section-title">Conoce a los Personajes</h2>
+        <div class="character-grid">
+            
+            <!-- Masha -->
+            <div class="character-card">
+                <div class="character-avatar bg-masha">👧✿</div>
+                <div class="character-info">
+                    <h3>Masha</h3>
+                    <p>Una pequeña niña traviesa, enérgica y súper curiosa a la que le encanta explorar el mundo y jugar con todos.</p>
+                    <ul class="detail-list">
+                        <li><strong>Le encanta:</strong> Los dulces, las piruletas y saltar en baldes.</li>
+                        <li><strong>Habilidad:</strong> ¡Sabe jugar al hockey y tocar la guitarra eléctrica!</li>
+                        <li><strong>Travesuras:</strong> Siempre mete a Oso en divertidos problemas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Oso -->
+            <div class="character-card">
+                <div class="character-avatar bg-oso">🐻☕</div>
+                <div class="character-info">
+                    <h3>Oso</h3>
+                    <p>Un enorme oso de gran corazón que solía trabajar en el circo. Adora la tranquilidad, su jardín y la pesca.</p>
+                    <ul class="detail-list">
+                        <li><strong>Habilidades:</strong> Malabares, magia, andar en monociclo y cocinar.</li>
+                        <li><strong>Su meta:</strong> Cuidar y proteger a Masha de sus propias travesuras.</li>
+                        <li><strong>Pasatiempos:</strong> Leer libros, jugar ajedrez y cultivar miel.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Otros Amigos -->
+            <div class="character-card">
+                <div class="character-avatar bg-amigos">🐷🐺🐰</div>
+                <div class="character-info">
+                    <h3>Amigos del Bosque</h3>
+                    <p>El bosque está lleno de divertidos vecinos que siempre participan en los juegos improvisados de Masha.</p>
+                    <ul class="detail-list">
+                        <li><strong>Los Lobos:</strong> Viven en una vieja ambulancia y siempre tienen hambre.</li>
+                        <li><strong>Liebre:</strong> Compañero de juegos de Masha (¡y rival de Oso en el huerto!).</li>
+                        <li><strong>Otros animales:</strong> Cerdo, Perro, Cabra y el tierno Pingüino adoptado.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sección de Datos Curiosos -->
+        <section class="fun-facts">
+            <h2>Datos Curiosos que no sabías 🎈</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <strong>¡Récord Mundial!</strong> El episodio "La Receta del Desastre" entró en el Libro Guinness de los Récords como uno de los videos más vistos en la historia de YouTube.
+                </div>
+                <div class="fact-item">
+                    <strong>Sin barreras:</strong> Al tener muy pocos diálogos hablados y centrarse en la comedia física, la serie se entiende en cualquier país del mundo sin importar el idioma.
+                </div>
+                <div class="fact-item">
+                    <strong>El creador:</strong> Oleg Kuzovkov ideó la serie en 1996 tras ver a una niña pequeña muy enérgica y divertida en una playa, comportándose igual que la Masha actual.
+                </div>
+            </div>
+        </section>
+
+        <!-- Preguntas Frecuentes -->
+        <section class="faq-section">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            
+            <details>
+                <summary>¿Dónde vive Masha?</summary>
+                <p>Masha vive en una pequeña casa cerca de una estación de tren en medio del bosque, junto a sus mascotas: un cerdito, un perro y una cabra.</p>
+            </details>
+
+            <details>
+                <summary>¿Por qué Oso tiene tantas medallas en su casa?</summary>
+                <p>Porque antes de mudarse al bosque, Oso era un talentoso artista estrella en un circo profesional, donde ganó premios por sus increíbles acrobacias y trucos de magia.</p>
+            </details>
+
+            <details>
+                <summary>¿Cuántas temporadas tiene la serie?</summary>
+                <p>La serie cuenta con múltiples temporadas y varios spin-offs populares, como "Los cuentos de Masha" y "Las historias espeluznantes de Masha".</p>
+            </details>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Creado con ❤️ para fans de Masha y el Oso | Hospedado en GitHub Pages</p>
+    </footer>
+
+</body>
+</html>
